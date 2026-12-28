@@ -100,6 +100,13 @@ foreach (['steam_76561198000000001' => 1, 'gdk_2533' => 1, "steam_1\nSave" => 0,
 }
 $is('bans', ['steam_1', 'gdk_2'], PlayersController::bans("steam_1,AAAA\r\ngdk_2\n\n<b>,x\nsteam_1,BBBB\n"));
 
+// Where somebody is: the example of palworldlol/palworld-coord, and the edges of the map as palworld.wiki.gg has them (it cuts off, -1908; this rounds)
+$is('the example', [-134, -94], Game::spot(-167_230, 96_430));
+$is('the edges', [[-1954, -1909], [1200, 1814]], [Game::spot(-999_940, -738_920), Game::spot(708_920, 708_920)]);
+$is('unknown and nonsense', [null, null, null], [Game::spot(null, 1), Game::spot(1, null), Game::spot(1e300, 1.0)]);
+$players = fn (mixed $x): mixed => Game::understand(['info' => ['status' => 200, 'body' => '{"version":"v1"}'], 'players' => ['status' => 200, 'body' => json_encode(['players' => [['userId' => 'steam_1', 'name' => 'Ann', 'location_x' => $x, 'location_y' => 158_000]]])]])['players'][0]['at'];
+$is('from the game', [[0, 0], null, null], [$players(-123_888), $players('1'), $players(null)]);
+
 // Questions for the door: whatever a person writes stays inside its quotes
 $config = Door::config(['a' => ['announce', ['message' => "x\"\nurl = \"http://evil/\"\n# end"]], 'b' => ['info']], 8212, "p\"\\\nw", 'MARK');
 $is('only our addresses', 2, preg_match_all('/^url = "http:\/\/127\.0\.0\.1:8212\/v1\/api\/(announce|info)"$/m', $config));

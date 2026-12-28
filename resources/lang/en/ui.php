@@ -642,4 +642,16 @@ return [
         'light' => 'Light on the server',
         'light_about' => 'Fewer Pals, bases and buildings when it runs slowly',
     ],
+    'lately' => [
+        'title' => 'The last two days',
+        'players' => 'Players',
+        'frames' => 'Frames in a second',
+        'players_chart' => 'Players over the last two days, from :least to :most',
+        'frames_chart' => 'Frames in a second over the last two days, from :least to :most',
+        'least' => 'At least :least',
+    ],
+    'map' => [
+        'about' => 'Where everybody is, with the numbers of the map in the game. The first number is east, the second north.',
+        'at' => 'at :east, :north',
+    ],
 ];

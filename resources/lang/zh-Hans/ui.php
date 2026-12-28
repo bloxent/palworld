@@ -642,4 +642,16 @@ return [
         'light' => '减轻服务器负担',
         'light_about' => '卡顿时减少帕鲁、据点和建筑',
     ],
+    'lately' => [
+        'title' => '最近两天',
+        'players' => '玩家',
+        'frames' => '每秒帧数',
+        'players_chart' => '最近两天的玩家数，从 :least 到 :most',
+        'frames_chart' => '最近两天的每秒帧数，从 :least 到 :most',
+        'least' => '最低 :least',
+    ],
+    'map' => [
+        'about' => '每个人的位置，用游戏地图上的数字表示。第一个数字向东，第二个向北。',
+        'at' => '位于 :east, :north',
+    ],
 ];

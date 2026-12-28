@@ -64,13 +64,24 @@ final readonly class Game
             }
             // The address of a person is neither kept nor shown.
             $all[$id] = ['id' => $id, 'name' => $text($one['name'] ?? null, 100) ?? '', 'account' => $text($one['accountName'] ?? null, 100), 'level' => $number($one['level'] ?? null), 'ping' => ($ping = $number($one['ping'] ?? null)) === null ? null : (int) round($ping),
-                'built' => $number($one['building_count'] ?? null)];
+                'built' => $number($one['building_count'] ?? null), 'at' => self::spot($number($one['location_x'] ?? null), $number($one['location_y'] ?? null))];
         }
         $fps = $number($metrics['serverfps'] ?? null);
         $whole = fn (string $key): ?int => ($found = $number($metrics[$key] ?? null)) === null || $found < 0 ? null : (int) $found;
 
         return ['way' => 'door', 'version' => $text($info['version'] ?? null, 40), 'name' => $text($info['servername'] ?? null, 200), 'fps' => $fps === null || $fps <= 0 ? null : (float) $fps, 'days' => $whole('days'),
             'bases' => $whole('basecampnum'), 'most' => $whole('maxplayernum'), 'uptime' => $whole('uptime'), 'players' => array_values($all)];
+    }
+
+    /**
+     * Where somebody is, in the numbers the map of the game shows. The game itself says it in its own, a 459th as large, turned by a quarter and from another point:
+     * palworldlol/palworld-coord and the edges of the map on palworld.wiki.gg say the same.
+     *
+     * @return array{int, int}|null east and north
+     */
+    public static function spot(int|float|null $x, int|float|null $y): ?array
+    {
+        return $x === null || $y === null || abs($x) > 5e6 || abs($y) > 5e6 ? null : [(int) round(($y - 158_000) / 459), (int) round(($x + 123_888) / 459)];
     }
 
     private function rcon(): ?array
@@ -101,7 +112,7 @@ final readonly class Game
             // A name may hold commas itself, so the line is read from its end.
             if (preg_match('/^(.*),([0-9A-Fa-f]{8,32}),([a-z][a-z0-9]*_[0-9A-Za-z-]+|\d{17})\s*$/uD', $line, $part) === 1) {
                 $id = ctype_digit($part[3]) ? "steam_$part[3]" : $part[3];
-                $all[] = ['id' => $id, 'name' => mb_substr($part[1], 0, 100), 'account' => null, 'level' => null, 'ping' => null, 'built' => null];
+                $all[] = ['id' => $id, 'name' => mb_substr($part[1], 0, 100), 'account' => null, 'level' => null, 'ping' => null, 'built' => null, 'at' => null];
             }
         }
 

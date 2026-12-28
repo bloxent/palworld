@@ -57,6 +57,21 @@ Who is on, who was here before, and who is banned.
 
 ![Players online with level and ping, players from before and bans](art/players.webp)
 
+The map shows where everybody is, in the numbers the map of the game itself shows, so you can tell two people where to meet. It is lines and numbers only: the
+picture of the island belongs to the makers of the game. Places are asked for when somebody looks and are never kept.
+
+![A square with lines and numbers and the places of four players](art/map.webp)
+
+### See the last day on the first page
+
+With our free extension [Insights](https://github.com/byteprinthq/insights) 1.1 the first page shows players, frames in a second, memory and processor over
+24 hours, seven and thirty days. The game is not asked once more for it: what the page and its minute look learn anyway is handed on. Without Insights the
+last two days of players, frames and memory stand under More.
+
+![The first page with the state, five figures and a chart of players](art/lastday.webp)
+
+![Players and frames in a second of two days](art/lately.webp)
+
 ### Copy a world and go back
 
 Copies made by hand, before restarts and before updates, and the backups the game makes itself. What is replaced becomes a copy too.
@@ -182,6 +197,8 @@ the watch on memory, full disks, files that are cut, and nonsense from the game'
 - Real people on the server, from Steam or a console. The shape of their entries is taken from the makers' documentation.
 - The Windows program and its mods. The page follows the documentation of the game.
 - A world from a real game with friends, and one from another host. An archive of a world of our own was taken in.
+- The map with real people in the real game. Its scale comes from two public sources that agree, [palworld-coord](https://github.com/palworldlol/palworld-coord) and
+  the edges of the map on [palworld.wiki.gg](https://palworld.wiki.gg/wiki/Maps); the makers' documentation only names the two numbers.
 - Weeks of growth in memory. The watch was tried with a limit that was reached at once.
 
 Other limits:

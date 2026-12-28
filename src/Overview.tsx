@@ -1,5 +1,5 @@
-import { Button, Card, Input, toast, useServerPermission } from '@pterodactyl/sdk';
-import { useState } from 'react';
+import { Button, Card, Input, toast, useCurrentServerRequired, useServerPermission } from '@pterodactyl/sdk';
+import { createElement, useState } from 'react';
 import { useChange, useRead, type Overview as Data } from './api';
 import { Change } from './Changing';
 import type { Go } from './Page';
@@ -24,6 +24,7 @@ export function Say() {
 
 export function Overview({ go }: { go: Go }) {
     const { t, locale, problem } = useWords();
+    const { uuid } = useCurrentServerRequired().attributes;
     const start = useServerPermission('control.start');
     const speaks = useServerPermission('control.console');
     const restarts = useServerPermission('ext.palworld.restart');
@@ -62,6 +63,9 @@ export function Overview({ go }: { go: Go }) {
                     <Quiet>{look ? [look.fps !== null && t('overview.fps', { count: Math.round(look.fps) }), look.bases !== null && t('overview.bases', { count: look.bases })].filter(Boolean).join(locale.startsWith('zh') ? '，' : locale.startsWith('ar') ? '، ' : ', ') : t(running ? 'overview.not_asked' : 'overview.off')}</Quiet>
                 </div>
             </dl>
+
+            {/* Of the extension Insights. Without it, or without the right to see it, this is an empty element. */}
+            {data.day && createElement('insights-figures', { server: uuid, show: 'people frames memory processor palworld:bases', day: JSON.stringify(data.day) })}
 
             <Card title={t('overview.now')}>
                 {!data.reads ? (

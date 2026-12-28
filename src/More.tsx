@@ -2,7 +2,7 @@ import { Button, Card, Input, Select, Switch, toast, useServerPermission } from 
 import { useState } from 'react';
 import { useChange, useRead, type Job, type More as Data, type Value } from './api';
 import { Change, ladder, Lead, LEADS } from './Changing';
-import { Chart } from './Chart';
+import { Chart, Lately } from './Chart';
 import { Field, useNames, wrong } from './Settings';
 import { Ask, Dot, Line, Name, Pending, Picks, Quiet, Row, Small } from './ui';
 import { ago, exactly, gigabytes, listed, useWords } from './words';
@@ -19,6 +19,7 @@ export function More() {
             <Connection data={data} />
             {settings && <Events data={data} />}
             {restarts && <Restarts key={`r${JSON.stringify(data.restart)}`} data={data} />}
+            <Before data={data} />
             {restarts && <Watch key={`m${JSON.stringify(data.memory)}`} data={data} />}
             <Done data={data} />
         </div>
@@ -165,6 +166,16 @@ function Restarts({ data }: { data: Data }) {
                 {(on || old?.on) && <Button disabled={on && (days.length === 0 || times.every((one) => !one))} isLoading={save.isPending} onClick={() => save.mutate()}>{t('save')}</Button>}
                 {!!save.error && <p role='alert' className='palx-wrong'>{problem(save.error)}</p>}
             </div>
+        </Card>
+    );
+}
+
+function Before({ data }: { data: Data }) {
+    const { t } = useWords();
+    if (data.samples.filter((one) => one[2] >= 0).length < 2) return null;
+    return (
+        <Card title={t('lately.title')}>
+            <Lately samples={data.samples} />
         </Card>
     );
 }

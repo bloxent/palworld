@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+- Players and frames in a second over the last two days, as two more charts beside the memory
+- Where everybody is: a map with the numbers of the map in the game, for whoever may look after the players
+- With our extension Insights the first page shows players, frames, memory and processor of the last 24 hours, seven and 30 days. Without it nothing changes
+
 ## 1.0.1
 
 - The panel reacts quicker: the look of the dialogs no longer makes the browser go over the whole page again after every small change on it

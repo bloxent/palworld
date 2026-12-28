@@ -33,6 +33,7 @@ if ! command -v node >/dev/null; then echo "page: did not run, there is no node 
 out=$(timeout 60 node tests/here.mjs 2>&1); code=$?
 count=$(printf '%s\n' "$out" | tail -1 | sed -n 's/^\([0-9]*\) asked, 0 wrong$/\1/p')
 if [ "$code" = 0 ] && [ -n "$count" ]; then echo "page: $count right"; else printf '%s\n' "$out" | tail -25; echo "page: FAILED (code $code)"; bad=1; fi
+out=$(timeout 60 node --experimental-strip-types tests/spots.mjs 2>&1) && echo "map: $(printf '%s\n' "$out" | tail -1 | cut -d' ' -f1) right" || { printf '%s\n' "$out" | tail -10; echo 'map: FAILED'; bad=1; }
 fi
 part units 300
 part panel 2700

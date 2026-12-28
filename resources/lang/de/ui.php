@@ -642,4 +642,16 @@ return [
         'light' => 'Schont den Server',
         'light_about' => 'Weniger Pals, Basen und Gebäude, wenn es ruckelt',
     ],
+    'lately' => [
+        'title' => 'Die letzten zwei Tage',
+        'players' => 'Spieler',
+        'frames' => 'Bilder pro Sekunde',
+        'players_chart' => 'Spieler in den letzten zwei Tagen, von :least bis :most',
+        'frames_chart' => 'Bilder pro Sekunde in den letzten zwei Tagen, von :least bis :most',
+        'least' => 'Mindestens :least',
+    ],
+    'map' => [
+        'about' => 'Wo alle sind, mit den Zahlen der Karte im Spiel. Die erste Zahl ist Osten, die zweite Norden.',
+        'at' => 'bei :east, :north',
+    ],
 ];

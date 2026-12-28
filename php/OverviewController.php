@@ -29,10 +29,13 @@ final class OverviewController extends Controller
         $data = ['state' => $state, 'reads' => $reads, 'memory' => ['now' => (int) round(((int) ($details['utilization']['memory_bytes'] ?? 0)) / 1_048_576), 'limit' => (int) $server->memory],
             'up' => (int) (((int) ($details['utilization']['uptime'] ?? 0)) / 1000), 'way' => Door::set($server) ? 'door' : (preg_match('/\brcon\b/', $server->startup) === 1 ? 'console' : null),
             'job' => self::job($server), 'event' => self::event($server), 'next' => Plan::of($server)->next_at, 'look' => null, 'problems' => [], 'version' => null, 'name' => null, 'most' => null, 'lobby' => $place->bound->given('publiclobby'), 'address' => $server->allocation === null ? null : ($server->allocation->ip_alias ?: $server->allocation->ip).':'.$server->allocation->port];
+        // The last day, where the extension Insights is there and this person may see it.
+        $data['day'] = event('insights.figures', [$user, $server, 'day'])[0] ?? null;
         if ($reads) {
             $sheet = new Sheet($place);
             $look = $state === 'running' && Door::set($server) ? rescue(fn (): ?array => new Game($place, new Console($server))->look(), report: false) : null;
             Installed::saw($place, $look['version'] ?? null);
+            Look::hand($server, $look);
             $data['version'] = Installed::of($place)['version'];
             $data['look'] = $look === null ? null : ['players' => $user->can('ext.palworld.players', $server) ? $look['players'] : [], 'count' => count($look['players'])] + $look;
             $data['name'] = $sheet->plain('ServerName') ?: null;

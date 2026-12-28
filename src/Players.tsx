@@ -1,6 +1,7 @@
 import { Button, Card, Input, toast } from '@pterodactyl/sdk';
 import { useState } from 'react';
 import { useChange, useRead, type People } from './api';
+import { Map } from './Map';
 import { Say } from './Overview';
 import type { Go } from './Page';
 import { Ask, Line, Name, Pending, Quiet, Row, Small } from './ui';
@@ -39,13 +40,14 @@ export function Players({ go }: { go: Go }) {
                 {!running ? <Quiet>{t('overview.off')}</Quiet> : !data.acts ? <Quiet>{t('players.no_console')}</Quiet> : data.problem ? <Quiet>{t(`stops.${data.problem}`)}</Quiet> : data.players === null ? <Quiet>{t('players.no_answer')}</Quiet> : data.players.length === 0 ? <Quiet>{t('overview.nobody')}</Quiet> : (
                     <ul className='palx-rows'>
                         {data.players.map((one) => (
-                            <Row key={one.id} title={<Name>{one.name || one.id}</Name>} about={listed([one.level !== null && t('players.level', { count: one.level }), one.ping !== null && t('players.ping', { count: one.ping }), one.built !== null && t('players.built', { count: one.built })].filter((each) => typeof each === 'string'), locale) || <bdi dir='ltr'>{one.id}</bdi>}>
+                            <Row key={one.id} title={<Name>{one.name || one.id}</Name>} about={listed([one.level !== null && t('players.level', { count: one.level }), one.ping !== null && t('players.ping', { count: one.ping }), one.built !== null && t('players.built', { count: one.built }), one.at && t('map.at', { east: one.at[0], north: one.at[1] })].filter((each) => typeof each === 'string'), locale) || <bdi dir='ltr'>{one.id}</bdi>}>
                                 <Small onClick={() => ask({ act: 'kick', id: one.id, name: one.name })}>{t('players.kick')}</Small>
                                 <Small onClick={() => ask({ act: 'ban', id: one.id, name: one.name })}>{t('players.ban')}</Small>
                             </Row>
                         ))}
                     </ul>
                 )}
+                {running && <Map players={data.players ?? []} />}
                 {running && data.acts && <Say />}
                 {!data.connected && <div className='palx-row'><Quiet className='palx-grow'>{t('players.connect')}</Quiet><Button isSecondary color='grey' className='palx-text' onClick={() => go('more')}>{t('overview.look')}</Button></div>}
             </Card>

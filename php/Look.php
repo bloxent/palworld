@@ -84,11 +84,22 @@ final class Look implements ShouldBeUnique, ShouldQueue
             Person::saw($server, $look['players']);
             Installed::saw($place, $look['version']);
         }
+        self::hand($server, $look);
         self::sample($plan, $memory, $look);
         if (self::restart($plan, $server)) {
             return;
         }
         self::memory($plan, $server, $place, $memory, $up);
+    }
+
+    /**
+     * What the game said, for the figures of the extension Insights. Without it nobody listens to this. Never a question to the game of its own.
+     *
+     * @param  array<string, mixed>|null  $look
+     */
+    public static function hand(Server $server, ?array $look): void
+    {
+        $look === null || event('insights.keep', [$server, array_filter(['people' => count($look['players']), 'frames' => $look['fps'], 'palworld:bases' => $look['bases']], fn (int|float|null $one): bool => $one !== null)]);
     }
 
     private static function sample(Plan $plan, int $memory, ?array $look): void

@@ -642,4 +642,16 @@ return [
         'light' => 'Léger pour le serveur',
         'light_about' => 'Moins de Pals, de bases et de bâtiments si ça rame',
     ],
+    'lately' => [
+        'title' => 'Les deux derniers jours',
+        'players' => 'Joueurs',
+        'frames' => 'Images par seconde',
+        'players_chart' => 'Joueurs sur les deux derniers jours, de :least à :most',
+        'frames_chart' => 'Images par seconde sur les deux derniers jours, de :least à :most',
+        'least' => 'Au moins :least',
+    ],
+    'map' => [
+        'about' => 'Où se trouve chacun, avec les chiffres de la carte du jeu. Le premier va vers l’est, le second vers le nord.',
+        'at' => 'en :east, :north',
+    ],
 ];

@@ -27,8 +27,14 @@ export interface Player {
     level: number | null;
     ping: number | null;
     built: number | null;
+    /** East and north, as the map in the game counts. */
+    at: [number, number] | null;
 }
+/** Time, megabytes, players, frames in a second. Minus one is not known. */
+export type Sample = [number, number, number, number];
 export interface Overview {
+    /** The answer of the extension Insights, handed on as it came. */
+    day: object | null;
     state: string;
     reads: boolean;
     memory: { now: number; limit: number };
@@ -142,7 +148,7 @@ export interface More {
     memory: Memory | null;
     next: number | null;
     note: string | null;
-    samples: [number, number, number, number][];
+    samples: Sample[];
     limit: number;
     rows: Row[];
     open: boolean;

@@ -655,3 +655,96 @@
 .palx-chart figcaption > * {
     unicode-bidi: plaintext;
 }
+
+.palx-lately + .palx-lately {
+    margin-top: 1rem;
+}
+.palx-lately h4 {
+    margin: 0 0 0.375rem;
+    font-weight: 500;
+}
+
+/* Where everybody is. Lines and numbers run from left to right in every language, like the map in the game. */
+.palx-map {
+    max-width: 34rem;
+    margin: 1rem 0;
+}
+.palx-map > div {
+    container-type: inline-size;
+    position: relative;
+    aspect-ratio: 1;
+    margin-bottom: 0.5rem;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 0.625rem;
+}
+.palx-map :is(i, b) {
+    position: absolute;
+    border: 0 solid var(--border);
+    color: var(--palx-quiet);
+    font-size: 0.75rem;
+    font-style: normal;
+    font-weight: 400;
+}
+.palx-map i {
+    inset-block: 0;
+    border-left-width: 1px;
+}
+.palx-map b {
+    inset-inline: 0;
+    border-top-width: 1px;
+}
+.palx-map [data-zero] {
+    border-color: color-mix(in oklab, var(--palx-quiet) 45%, var(--border));
+}
+.palx-map i > span {
+    position: absolute;
+    bottom: 0.125rem;
+    left: 1px;
+    padding-inline: 0.1875rem;
+    background: var(--card);
+}
+.palx-map b > span {
+    position: absolute;
+    top: 0;
+    left: 0.25rem;
+}
+.palx-spot {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    color: var(--foreground);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transform: translate(-0.3125rem, -50%);
+}
+.palx-spot[data-end] {
+    flex-direction: row-reverse;
+    transform: translate(calc(-100% + 0.3125rem), -50%);
+}
+.palx-spot::before {
+    content: '';
+    flex: none;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+    background: var(--primary);
+    box-shadow: 0 0 0 2px var(--card);
+}
+.palx-spot > * {
+    max-width: min(9rem, 28cqw);
+    transform: translateY(calc(var(--palx-lower) * 1cqw));
+    overflow: hidden;
+    padding-inline: 0.25rem;
+    border-radius: 0.25rem;
+    background: color-mix(in oklab, var(--card) 80%, transparent);
+    text-overflow: ellipsis;
+}
+@media (forced-colors: active) {
+    .palx-spot::before {
+        background: Highlight;
+        forced-color-adjust: none;
+    }
+}

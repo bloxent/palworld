@@ -33,7 +33,7 @@ final class News
         }
         $all = null;
         try {
-            $all = self::read(Http::withHeaders(['User-Agent' => 'Byteprint-Palworld/1.0'])->timeout(8)->connectTimeout(4)->withOptions(['allow_redirects' => false])->get(self::URL)->throw()->json());
+            $all = self::read(Http::withHeaders(['User-Agent' => 'Bloxent-Palworld/1.0'])->timeout(8)->connectTimeout(4)->withOptions(['allow_redirects' => false])->get(self::URL)->throw()->json());
         } catch (Throwable $problem) {
             logger()->info('palworld: Steam could not be asked for the newest version', ['problem' => $problem->getMessage()]);
         }

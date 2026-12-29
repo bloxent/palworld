@@ -150,5 +150,9 @@ foreach (['en', 'ar', 'de', 'fr', 'es', 'ru', 'zh'] as $language) {
     }
 }
 
+// The queue of a panel may take 128 MB, and with many extensions it holds 80 before it begins.
+exec(PHP_BINARY.' -d memory_limit=128M '.__DIR__.'/memory.php '.escapeshellarg(dirname((string) (new ReflectionClass(\Palworld\Entries::class))->getFileName())).' 2>&1', $memory, $ended);
+$is('a large zip in a queue that is nearly full: '.implode(' ', $memory), 0, $ended);
+
 echo "$asked asked, $wrong wrong\n";
 exit($wrong ? 1 : 0);
